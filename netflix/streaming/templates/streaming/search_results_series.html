@@ -1,0 +1,52 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Search Series Results</title>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <form action="{% url 'search-series' %}" method="get" class="search-form">
+                <img src="{% static 'img/magnifying-glass.png' %}" alt="Search" style="width: 20px; vertical-align: middle; margin-right: 10px;">
+                <input type="text" name="q" placeholder="Search series..." class="search-bar" value="{{ query }}">
+            </form>
+        </div>
+        <div class="header-center">
+            <h1>Series Search</h1>
+        </div>
+        <div class="header-right">
+            <nav>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'playlist' %}">Playlist</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <h2 class="section-title">Results for "{{ query }}"</h2>
+        {% if series_list %}
+        <div class="movie-grid">
+            {% for series in series_list %}
+            <div class="movie-card">
+                <img src="https://image.tmdb.org/t/p/w500{{ series.poster_path }}" alt="{{ series.title }}" class="movie-poster">
+                <div class="movie-info">
+                    <h3>{{ series.title }}</h3>
+                    <p>{{ series.release_date }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No series found for your search.</p>
+        {% endif %}
+    </main>
+    <footer>
+        <p>&copy; 2024 MovieStream</p>
+    </footer>
+</body>
+</html>
