@@ -1,0 +1,15 @@
+# secrets
+.env
+*.env
+!.env.example
+
+# local environment and data
+venv/
+.venv/
+db.sqlite3
+__pycache__/
+*.pyc
+staticfiles/
+
+# system
+.DS_Store
