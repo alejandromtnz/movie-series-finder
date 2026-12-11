@@ -73,10 +73,14 @@ class MovieDetailView(APIView):
 
 def home(request):
     # Poblar la base de datos si está vacía
-    if Movie.objects.count() < 100:
-        populate_movies()
-    if Series.objects.count() == 0:
-        populate_series()
+    # if TMDB does not answer, show what is already saved instead of an error page
+    try:
+        if Movie.objects.count() < 100:
+            populate_movies()
+        if Series.objects.count() == 0:
+            populate_series()
+    except requests.RequestException as e:
+        print(f"TMDB unavailable: {e}")
 
     # Fetch the top 100 movies sorted by rating
     movies = Movie.objects.all().order_by('-rating')[:100]
@@ -317,8 +321,11 @@ def search_series(request):
  
 def series_page(request):
     # Poblar la base de datos si está vacía
-    if Series.objects.count() == 0:
-        populate_series()
+    try:
+        if Series.objects.count() == 0:
+            populate_series()
+    except requests.RequestException as e:
+        print(f"TMDB unavailable: {e}")
 
     # Obtener todas las series
     all_series = Series.objects.all().order_by('-rating')

@@ -54,3 +54,21 @@ All secrets are read from `netflix/.env`, which is not in the repository. See `n
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 Author: Alejandro Martínez Ronda
+
+## Deploy on Vercel
+
+Vercel's file system is read-only, so the app uses a Postgres database there (users, lists and the saved movies need to persist). Locally it keeps using SQLite.
+
+1. In Vercel, import the repository and set **Root Directory** to `netflix`. Framework preset: Other.
+2. Add a free Postgres database (Storage → Neon) and connect it to the project. It creates `DATABASE_URL`.
+3. In Settings → Environment Variables add `TMDB_API_KEY`, `DJANGO_SECRET_KEY` (a new one, not your local one) and `DEBUG=False`.
+4. Create the tables once, from your machine, against that database:
+
+   ```bash
+   cd netflix
+   DATABASE_URL="postgres://…" python manage.py migrate
+   ```
+
+5. Deploy. The first visit fills the database with popular movies and series from TMDB, so it is slower than the rest.
+
+`vercel.json` points every request to `netflix/wsgi.py`. Static files are served by WhiteNoise.
