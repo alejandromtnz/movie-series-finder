@@ -4,6 +4,8 @@ A Django web app to search movies and TV series, see their details and keep a pe
 
 Class project, Universidad Alfonso X el Sabio, 2024.
 
+Live: https://movie-series-finder-five.vercel.app
+
 ## What it does
 
 - Browse popular movies and series.
